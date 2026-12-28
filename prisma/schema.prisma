@@ -1,0 +1,61 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+// Roles: "ADMIN" | "MIEMBRO"
+// Instrumentos: "VIOLIN" | "GUITARRA" | "PIANO" | "VOZ" | "OTRO"
+// Dificultades: "PRINCIPIANTE" | "INTERMEDIO" | "AVANZADO"
+
+model User {
+  id           String       @id @default(cuid())
+  email        String       @unique
+  name         String
+  password     String
+  role         String       @default("MIEMBRO")
+  active       Boolean      @default(true)
+  createdAt    DateTime     @default(now())
+  updatedAt    DateTime     @updatedAt
+  partituras   Partitura[]  @relation("Uploader")
+  descargas    Descarga[]
+}
+
+model Partitura {
+  id              String       @id @default(cuid())
+  titulo          String
+  compositor      String?
+  arreglista      String?
+  instrumento     String
+  tonalidad       String?
+  tempo           String?
+  dificultad      String       @default("INTERMEDIO")
+  descripcion     String?
+  archivo         String
+  archivoOriginal String
+  tamanio         Int
+  paginas         Int?
+  uploadedBy      User         @relation("Uploader", fields: [uploadedById], references: [id])
+  uploadedById    String
+  createdAt       DateTime     @default(now())
+  updatedAt       DateTime     @updatedAt
+  descargas       Descarga[]
+
+  @@index([instrumento])
+  @@index([titulo])
+}
+
+model Descarga {
+  id           String      @id @default(cuid())
+  user         User        @relation(fields: [userId], references: [id], onDelete: Cascade)
+  userId       String
+  partitura    Partitura   @relation(fields: [partituraId], references: [id], onDelete: Cascade)
+  partituraId  String
+  createdAt    DateTime    @default(now())
+
+  @@index([userId])
+  @@index([partituraId])
+}
