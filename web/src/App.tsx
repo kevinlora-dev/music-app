@@ -44,14 +44,14 @@ function Login() {
       <div className="bg-ornament absolute inset-0 opacity-50" />
       <div className="relative p-10 text-xs uppercase tracking-[0.3em] text-gold-300/80">Iglesia Adventista</div>
       <div className="relative flex flex-col items-center px-10 pb-16 text-center">
-        <img src="/logo.png" width="260" height="260" alt="Ministerio de Música San Andrés" className="h-56 w-56 rounded-3xl shadow-2xl ring-1 ring-white/10" />
+        <img src="/logo.jpg" width="260" height="260" alt="Ministerio de Música San Andrés" className="h-56 w-56 rounded-3xl shadow-2xl ring-1 ring-white/10" />
         <p className="mt-10 max-w-md text-base text-white/70">Una biblioteca digital de partituras para el Ministerio de Música de San Andrés.</p>
         <blockquote className="mt-8 border-l-2 border-gold-400/60 pl-4 text-left font-serif italic text-white/80">«Cantad alegres a Dios, habitantes de toda la tierra; servid a Jehová con alegría.»<footer className="mt-2 text-sm not-italic text-white/50">Salmos 100:1–2</footer></blockquote>
       </div>
       <div className="relative flex justify-between border-t border-white/10 px-10 py-6 text-xs text-white/40"><span>Ministerio San Andrés</span><span>SOLI · DEO · GLORIA</span></div>
     </section>
     <section className="flex items-center justify-center p-6 sm:p-10"><div className="w-full max-w-md animate-fade-in">
-      <div className="mb-8 flex items-center gap-3 lg:hidden"><img src="/logo.png" alt="Ministerio San Andrés" width="56" height="56" className="rounded-xl" /><div><p className="text-xs uppercase tracking-widest text-muted-foreground">Ministerio de Música</p><p className="font-serif">San Andrés</p></div></div>
+      <div className="mb-8 flex items-center gap-3 lg:hidden"><img src="/logo.jpg" alt="Ministerio San Andrés" width="56" height="56" className="rounded-xl" /><div><p className="text-xs uppercase tracking-widest text-muted-foreground">Ministerio de Música</p><p className="font-serif">San Andrés</p></div></div>
       <h1 className="font-serif text-3xl tracking-tight">Bienvenido</h1><p className="mb-8 mt-2 text-sm text-muted-foreground">Inicia sesión para acceder a la biblioteca de partituras.</p>
       <form className="space-y-5" onSubmit={submit}>
         <div className="space-y-2"><Label htmlFor="username">Usuario</Label><Input id="username" name="username" autoComplete="username" autoCapitalize="none" spellCheck={false} required placeholder="Admin o Músico" /></div>
@@ -69,7 +69,7 @@ function Layout() {
   const links = [{to:'/dashboard',label:'Partituras',Icon:Library},...(profile.role==='ADMIN'?[{to:'/dashboard/partituras/nueva',label:'Subir',Icon:UploadCloud},{to:'/dashboard/accesos',label:'Accesos',Icon:Users}]:[])];
   return <div className="min-h-screen bg-background">
     <header className="sticky top-0 z-30 border-b border-border/60 bg-background/90 backdrop-blur-md"><div className="container flex h-16 items-center justify-between gap-2">
-      <Link to="/dashboard" className="flex items-center gap-3"><img src="/logo.png" alt="San Andrés" width="40" height="40" className="rounded-lg" /><div className="hidden sm:block"><p className="text-[10px] uppercase tracking-[0.22em] text-muted-foreground">Ministerio de Música</p><p className="font-serif">San Andrés</p></div></Link>
+      <Link to="/dashboard" className="flex items-center gap-3"><img src="/logo.jpg" alt="San Andrés" width="40" height="40" className="rounded-lg" /><div className="hidden sm:block"><p className="text-[10px] uppercase tracking-[0.22em] text-muted-foreground">Ministerio de Música</p><p className="font-serif">San Andrés</p></div></Link>
       <nav aria-label="Navegación principal" className="flex gap-1">{links.map(({to,label,Icon})=><Link key={to} to={to} className={cn('flex items-center gap-2 rounded-md px-3 py-2 text-sm',location.pathname===to?'bg-secondary font-medium':'text-muted-foreground hover:bg-secondary/60')}><Icon className="h-4 w-4" /><span className="hidden sm:inline">{label}</span><span className="sr-only sm:hidden">{label}</span></Link>)}</nav>
       <div className="flex items-center gap-2"><div className="hidden text-right md:block"><p className="text-sm font-medium">{profile.name}</p><p className="text-[11px] uppercase text-muted-foreground">{profile.role==='ADMIN'?'Administrador':'Músico'}</p></div><Button size="icon" variant="ghost" title="Cerrar sesión" aria-label="Cerrar sesión" onClick={()=>void supabase.auth.signOut().then(({error})=>{if(error)toast.error('No se pudo cerrar sesión')})}><LogOut className="h-4 w-4" /></Button></div>
     </div></header>
