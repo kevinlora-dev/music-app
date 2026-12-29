@@ -13,7 +13,8 @@ Se publica en Cloudflare Pages con el plan gratuito.
 - **Admin:** carga, edita, elimina, visualiza y descarga partituras.
 - **Músico:** busca, visualiza y descarga; no modifica la biblioteca.
 - Solo existen esos dos accesos. El registro público está desactivado.
-- Búsqueda por título, compositor o número de himno; filtros por instrumento.
+- Selección de uno o varios instrumentos por partitura, también al editar material existente.
+- Búsqueda por título, compositor o número de himno; filtros por cualquiera de sus instrumentos.
 - Datos de tonalidad, compás, tempo, páginas, dificultad y notas.
 - Carga de PDFs de hasta 10 MB y presupuesto de biblioteca de 800 MB, aplicado en servidor.
 - Paginación y carga del PDF únicamente al abrir una partitura.

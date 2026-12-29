@@ -16,7 +16,7 @@ controla espacio de archivos; no elimina la cuota mensual de transferencia del p
 1. Conservar el original en Drive como respaldo.
 2. Comprimir el PDF si hace falta, manteniendo legibles las notas y letras.
 3. Entrar en la web con Admin y seleccionar Subir partitura.
-4. Adjuntar el PDF (máximo 10 MB), completar título e instrumento y añadir los datos disponibles.
+4. Adjuntar el PDF (máximo 10 MB), completar título e instrumentos y añadir los datos disponibles.
 5. Guardar. La canción aparece en la biblioteca sin recompilar ni publicar nuevamente.
 6. Los músicos entran con Músico para buscar, ver y descargar.
 
@@ -57,3 +57,10 @@ automáticamente. El administrador incorporará las canciones manualmente.
 El test `web/tests/cloud.test.mjs` verifica ambos accesos, el bloqueo del registro,
 permisos de datos y almacenamiento y el ciclo de un PDF temporal, que borra al terminar.
 Solo se ejecuta contra el backend si se configura `MUSIC_APP_TEST_PASSWORD`.
+
+## Varios instrumentos
+
+En Subir o Editar, marcar uno o varios instrumentos. Cada canción aparece en los filtros
+de todos los instrumentos seleccionados. Se puede cambiar la selección conservando el PDF.
+Para instalar el esquema desde cero, aplicar `supabase/schema.sql` y luego
+`supabase/multi-instruments.sql`. Esta actualización conserva el instrumento y PDF originales.

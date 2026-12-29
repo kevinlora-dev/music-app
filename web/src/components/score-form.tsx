@@ -3,6 +3,8 @@
 import { useRef, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { libraryRequest, type Score } from "@/lib/supabase";
+import { scoreInstruments } from "@/lib/instruments";
+import { InstrumentSelector } from "@/components/instrument-selector";
 import { toast } from "sonner";
 import {
   FileText,
@@ -19,7 +21,7 @@ import { Label } from "@/components/ui/label";
 import { Select } from "@/components/ui/select";
 import { Textarea } from "@/components/ui/textarea";
 import { Card } from "@/components/ui/card";
-import { INSTRUMENTOS, DIFICULTADES, formatBytes } from "@/lib/utils";
+import { DIFICULTADES, formatBytes } from "@/lib/utils";
 
 export function ScoreForm({ initial }: { initial?: Score }) {
   const navigate = useNavigate();
@@ -28,6 +30,7 @@ export function ScoreForm({ initial }: { initial?: Score }) {
   const [file, setFile] = useState<File | null>(null);
   const [dragOver, setDragOver] = useState(false);
   const [loading, setLoading] = useState(false);
+  const [instruments, setInstruments] = useState<string[]>(initial ? scoreInstruments(initial) : ["PIANO"]);
 
   function handleFile(f: File | null | undefined) {
     if (!f) return;
@@ -44,6 +47,10 @@ export function ScoreForm({ initial }: { initial?: Score }) {
 
   async function onSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
+    if (instruments.length === 0) {
+      toast.error("Selecciona al menos un instrumento");
+      return;
+    }
     if (!isEdit && !file) {
       toast.error("Adjunta un archivo PDF");
       return;
@@ -190,19 +197,7 @@ export function ScoreForm({ initial }: { initial?: Score }) {
               placeholder="Cordero de Dios"
             />
           </Field>
-          <Field label="Instrumento" required>
-            <Select
-              name="instrumento"
-              required
-              defaultValue={initial?.instrumento ?? "PIANO"}
-            >
-              {INSTRUMENTOS.map((i) => (
-                <option key={i.value} value={i.value}>
-                  {i.label}
-                </option>
-              ))}
-            </Select>
-          </Field>
+          <InstrumentSelector value={instruments} onChange={setInstruments} />
           <Field label="Número de himno">
             <Input name="numeroHimno" maxLength={20} defaultValue={initial?.numeroHimno ?? ""} placeholder="Ej. 34 (opcional)" />
           </Field>

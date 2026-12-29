@@ -9,7 +9,7 @@ export const MAX_FILE_BYTES = 10 * 1024 * 1024;
 export type Profile = { id: string; name: 'Admin' | 'Músico'; role: 'ADMIN' | 'MIEMBRO' };
 export type Score = {
   id: string; titulo: string; compositor: string | null; arreglista: string | null;
-  instrumento: string; tonalidad: string | null; compas: string | null;
+  instrumento: string; instrumentos: string[]; tonalidad: string | null; compas: string | null;
   numeroHimno: string | null; tempo: string | null; dificultad: string;
   descripcion: string | null; paginas: number | null; archivo: string;
   archivoOriginal: string; tamanio: number; uploadedById: string;

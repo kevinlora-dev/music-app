@@ -1,3 +1,4 @@
+-- After creating this base schema, apply multi-instruments.sql for the current version.
 -- Music App: two fixed accounts, private PDFs, read access for musicians.
 create schema if not exists private;
 revoke all on schema private from public, anon, authenticated;

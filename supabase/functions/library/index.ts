@@ -11,7 +11,9 @@ const instruments = ['VIOLIN','VIOLIN_1','VIOLIN_2','GUITARRA','PIANO','FLAUTA',
 const optional = (max: number) => z.string().trim().max(max).nullable();
 const scoreSchema = z.object({
   titulo: z.string().trim().min(1,'Escribe el título de la canción.').max(200),
-  compositor: optional(200), arreglista: optional(200), instrumento: z.enum(instruments),
+  compositor: optional(200), arreglista: optional(200),
+  instrumentos: z.array(z.enum(instruments)).min(1,'Selecciona al menos un instrumento.').max(instruments.length)
+    .transform(values=>[...new Set(values)]),
   tonalidad: optional(20), compas: optional(20), numeroHimno: optional(20), tempo: optional(50),
   dificultad: z.enum(['PRINCIPIANTE','INTERMEDIO','AVANZADO']),
   descripcion: optional(2000), paginas: z.number().int().min(1).max(500).nullable(),
@@ -79,9 +81,15 @@ Deno.serve(async (req: Request) => {
       old = data;
     }
     const nullable = (field: string) => String(form.get(field) || '').trim() || null;
+    // Keep older open pages working; metadata-only edits retain all selections.
+    const selectedInstruments = form.has('instrumentos')
+      ? form.getAll('instrumentos')
+      : old && form.get('instrumento') === old.instrumento
+        ? old.instrumentos ?? [old.instrumento]
+        : [form.get('instrumento')];
     const parsed = scoreSchema.safeParse({
       titulo:form.get('titulo'), compositor:nullable('compositor'), arreglista:nullable('arreglista'),
-      instrumento:form.get('instrumento'), tonalidad:nullable('tonalidad'), compas:nullable('compas'),
+      instrumentos:selectedInstruments, tonalidad:nullable('tonalidad'), compas:nullable('compas'),
       numeroHimno:nullable('numeroHimno'), tempo:nullable('tempo'),
       dificultad:form.get('dificultad') || 'INTERMEDIO', descripcion:nullable('descripcion'),
       paginas:nullable('paginas') ? Number(form.get('paginas')) : null,
@@ -103,7 +111,7 @@ Deno.serve(async (req: Request) => {
       fileData = {archivo:reservedPath,archivoOriginal:file.name.slice(0,250),tamanio:bytes.byteLength};
     }
     if (!fileData) return json({error:'Selecciona un archivo PDF.'},400);
-    const record = {...parsed.data,...fileData,updatedAt:new Date().toISOString()};
+    const record = {...parsed.data,instrumento:parsed.data.instrumentos[0],...fileData,updatedAt:new Date().toISOString()};
     const mutation = old
       ? server.from('partituras').update(record).eq('id',id)
       : server.from('partituras').insert({...record,id,uploadedById:user.id});
