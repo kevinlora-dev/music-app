@@ -78,7 +78,7 @@ export function ScoreForm({ initial }: { initial?: Score }) {
 
   return (
     <form onSubmit={onSubmit} className="mx-auto max-w-4xl space-y-6">
-      <header><p className="text-xs uppercase tracking-widest text-gold-700">Administración</p><h1 className="mt-2 font-serif text-4xl">{isEdit ? "Editar partitura" : "Subir partitura"}</h1><p className="mt-2 text-sm text-muted-foreground">Completa los datos de la canción y adjunta el PDF. Máximo 10 MB por archivo.</p></header>
+      <header><p className="text-xs uppercase tracking-widest text-gold-700 dark:text-gold-300">Administración</p><h1 className="mt-2 font-serif text-4xl">{isEdit ? "Editar partitura" : "Subir partitura"}</h1><p className="mt-2 text-sm text-muted-foreground">Completa los datos de la canción y adjunta el PDF. Máximo 10 MB por archivo.</p></header>
       {/* Dropzone / archivo actual */}
       <Card className="p-6">
         <div className="flex items-baseline justify-between gap-3">

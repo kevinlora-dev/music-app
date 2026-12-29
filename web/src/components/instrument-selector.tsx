@@ -10,7 +10,7 @@ export function InstrumentSelector({value,onChange}:{value:string[];onChange:(va
     <div className="grid grid-cols-2 gap-2 sm:grid-cols-3">
       {INSTRUMENTOS.map(instrument=><label key={instrument.value} className={cn(
         'flex cursor-pointer items-center gap-3 rounded-lg border p-3 text-sm transition-colors hover:border-gold-400',
-        value.includes(instrument.value) && 'border-gold-500 bg-gold-50 text-gold-900',
+        value.includes(instrument.value) && 'border-gold-500 bg-gold-50 text-gold-900 dark:bg-gold-900/30 dark:text-gold-100',
       )}>
         <input type="checkbox" name="instrumentos" value={instrument.value}
           checked={value.includes(instrument.value)} aria-describedby="instrumentos-help"

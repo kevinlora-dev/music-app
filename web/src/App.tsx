@@ -15,6 +15,7 @@ import { Badge } from './components/ui/badge';
 import { InstrumentTile } from './components/instrument-icon';
 import { PdfPreview } from './components/pdf-preview';
 import { ScoreForm } from './components/score-form';
+import { ThemeToggle } from './components/theme-toggle';
 
 export function Busy({children='Cargando…'}:{children?:ReactNode}) {
   return <div role="status" className="flex min-h-48 items-center justify-center gap-2 p-8 text-muted-foreground"><Loader2 className="h-5 w-5 animate-spin" />{children}</div>;
@@ -51,7 +52,7 @@ function Login() {
       </div>
       <div className="relative flex justify-between border-t border-white/10 px-10 py-6 text-xs text-white/40"><span>Ministerio San Andrés</span><span>SOLI · DEO · GLORIA</span></div>
     </section>
-    <section className="flex items-center justify-center p-6 sm:p-10"><div className="w-full max-w-md animate-fade-in">
+    <section className="relative flex items-center justify-center p-6 pt-20 sm:p-10"><div className="absolute right-4 top-4"><ThemeToggle /></div><div className="w-full max-w-md animate-fade-in">
       <div className="mb-8 flex items-center gap-3 lg:hidden"><img src="/logo.jpg" alt="Ministerio San Andrés" width="56" height="56" className="rounded-xl" /><div><p className="text-xs uppercase tracking-widest text-muted-foreground">Ministerio de Música</p><p className="font-serif">San Andrés</p></div></div>
       <h1 className="font-serif text-3xl tracking-tight">Bienvenido</h1><p className="mb-8 mt-2 text-sm text-muted-foreground">Inicia sesión para acceder a la biblioteca de partituras.</p>
       <form className="space-y-5" onSubmit={submit}>
@@ -72,7 +73,7 @@ function Layout() {
     <header className="sticky top-0 z-30 border-b border-border/60 bg-background/90 backdrop-blur-md"><div className="container flex h-16 items-center justify-between gap-2">
       <Link to="/dashboard" className="flex items-center gap-3"><img src="/logo.jpg" alt="San Andrés" width="40" height="40" className="rounded-lg" /><div className="hidden sm:block"><p className="text-[10px] uppercase tracking-[0.22em] text-muted-foreground">Ministerio de Música</p><p className="font-serif">San Andrés</p></div></Link>
       <nav aria-label="Navegación principal" className="flex gap-1">{links.map(({to,label,Icon})=><Link key={to} to={to} className={cn('flex items-center gap-2 rounded-md px-3 py-2 text-sm',location.pathname===to?'bg-secondary font-medium':'text-muted-foreground hover:bg-secondary/60')}><Icon className="h-4 w-4" /><span className="hidden sm:inline">{label}</span><span className="sr-only sm:hidden">{label}</span></Link>)}</nav>
-      <div className="flex items-center gap-2"><div className="hidden text-right md:block"><p className="text-sm font-medium">{profile.name}</p><p className="text-[11px] uppercase text-muted-foreground">{profile.role==='ADMIN'?'Administrador':'Músico'}</p></div><Button size="icon" variant="ghost" title="Cerrar sesión" aria-label="Cerrar sesión" onClick={()=>void supabase.auth.signOut().then(({error})=>{if(error)toast.error('No se pudo cerrar sesión')})}><LogOut className="h-4 w-4" /></Button></div>
+      <div className="flex items-center gap-2"><ThemeToggle /><div className="hidden text-right md:block"><p className="text-sm font-medium">{profile.name}</p><p className="text-[11px] uppercase text-muted-foreground">{profile.role==='ADMIN'?'Administrador':'Músico'}</p></div><Button size="icon" variant="ghost" title="Cerrar sesión" aria-label="Cerrar sesión" onClick={()=>void supabase.auth.signOut().then(({error})=>{if(error)toast.error('No se pudo cerrar sesión')})}><LogOut className="h-4 w-4" /></Button></div>
     </div></header>
     <main className="container py-8"><Outlet /></main>
     <footer className="container border-t py-6 text-center text-xs text-muted-foreground">Ministerio de Música · Iglesia Adventista del Séptimo Día San Andrés</footer>
@@ -136,6 +137,6 @@ function Detail() {
 }
 function Edit(){const{id}=useParams(),{score,busy,error}=useScore(id);if(busy)return <Busy/>;if(error||!score)return <Failure message={error||'Partitura no encontrada.'}/>;return <ScoreForm initial={score}/>}
 function AdminOnly(){const{profile}=useAuth();return profile?.role==='ADMIN'?<Outlet/>:<Navigate to="/dashboard" replace/>}
-function Accounts(){return <div className="space-y-8"><header><p className="text-xs uppercase tracking-widest text-gold-700">Administración</p><h1 className="mt-2 font-serif text-4xl">Accesos del ministerio</h1><p className="mt-2 text-sm text-muted-foreground">Existen dos cuentas compartidas. No hay registro de nuevos usuarios.</p></header><div className="grid gap-4 sm:grid-cols-2"><Card className="p-6"><ShieldCheck className="mb-3 h-6 w-6 text-gold-600"/><h2 className="font-serif text-2xl">Admin</h2><p className="mt-2 text-sm text-muted-foreground">Sube, edita, elimina, visualiza y descarga partituras.</p></Card><Card className="p-6"><Users className="mb-3 h-6 w-6 text-gold-600"/><h2 className="font-serif text-2xl">Músico</h2><p className="mt-2 text-sm text-muted-foreground">Busca, visualiza y descarga las partituras del ministerio.</p></Card></div><StorageMeter/></div>}
+function Accounts(){return <div className="space-y-8"><header><p className="text-xs uppercase tracking-widest text-gold-700 dark:text-gold-300">Administración</p><h1 className="mt-2 font-serif text-4xl">Accesos del ministerio</h1><p className="mt-2 text-sm text-muted-foreground">Existen dos cuentas compartidas. No hay registro de nuevos usuarios.</p></header><div className="grid gap-4 sm:grid-cols-2"><Card className="p-6"><ShieldCheck className="mb-3 h-6 w-6 text-gold-600"/><h2 className="font-serif text-2xl">Admin</h2><p className="mt-2 text-sm text-muted-foreground">Sube, edita, elimina, visualiza y descarga partituras.</p></Card><Card className="p-6"><Users className="mb-3 h-6 w-6 text-gold-600"/><h2 className="font-serif text-2xl">Músico</h2><p className="mt-2 text-sm text-muted-foreground">Busca, visualiza y descarga las partituras del ministerio.</p></Card></div><StorageMeter/></div>}
 
 export default function App(){return <Routes><Route path="/" element={<Login/>}/><Route element={<Layout/>}><Route path="/dashboard" element={<Dashboard/>}/><Route element={<AdminOnly/>}><Route path="/dashboard/partituras/nueva" element={<ScoreForm/>}/><Route path="/dashboard/partituras/:id/editar" element={<Edit/>}/><Route path="/dashboard/accesos" element={<Accounts/>}/></Route><Route path="/dashboard/partituras/:id" element={<Detail/>}/></Route><Route path="*" element={<Navigate to="/" replace/>}/></Routes>}

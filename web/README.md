@@ -3,6 +3,11 @@
 Versión estática para Cloudflare Pages. React, Vite y el diseño original del ministerio.
 Usa Supabase Auth, Postgres, Storage privado y la Edge Function `library`.
 
+El botón de sol/luna permite alternar entre modo claro y oscuro desde el acceso
+y todas las pantallas de la biblioteca. La preferencia se guarda en el navegador;
+sin una selección previa, se utiliza el tema del dispositivo. El tema también se
+aplica a formularios, tarjetas y notificaciones; los PDFs conservan sus colores.
+
 ```powershell
 npm ci
 npm run dev
