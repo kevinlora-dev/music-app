@@ -1,51 +1,48 @@
-# Ministerio de Música · San Andrés
+# Music App · Ministerio de Música San Andrés
 
-Biblioteca digital de partituras con Next.js 15, React 19, NextAuth v4 y Prisma/SQLite.
+Biblioteca web para subir, buscar, visualizar y descargar partituras PDF.
 
-## Acceso
+## Versión publicada
 
-Solo existen dos usuarios compartidos, sin correo electrónico:
+La aplicación para internet se encuentra en **`web/`**. Conserva el diseño original
+y usa React/Vite con Supabase Auth, Postgres, Storage privado y la Edge Function `library`.
+Se publica en Cloudflare Pages con el plan gratuito.
 
-- **Admin**: administra, sube, edita y elimina partituras.
-- **Músico**: consulta, visualiza y descarga el material musical del ministerio.
-
-El usuario acepta mayúsculas/minúsculas y también `Musico` sin tilde.
-La contraseña acordada se almacena únicamente como hash bcrypt del lado del servidor.
-No se muestra en la interfaz ni se registra en la salida del seed.
-No hay registro ni creación, edición o eliminación de cuentas desde la web o sus APIs.
-
-## Ejecución
-
-```powershell
-npm ci
-# Copiar .env.example a .env y completar sus valores
-npm run setup
-npm run dev
-```
-
-`npm run setup` crea el esquema y sincroniza exactamente los dos accesos.
-Al ejecutarlo sobre una base existente, reasigna a Admin las partituras de cuentas
-anteriores y a Músico su historial de descargas, antes de eliminar esas cuentas.
-Conserva los PDFs y el historial; realiza una copia de la base antes de una conversión.
-Las sesiones del antiguo login por correo ya no son válidas.
-
-## Configuración
-
-En `.env`: `DATABASE_URL` (SQLite), `NEXTAUTH_URL`, `NEXTAUTH_SECRET` y `MUSIC_APP_PASSWORD_HASH`.
-Las antiguas variables `ADMIN_EMAIL`, `ADMIN_NAME` y `ADMIN_PASSWORD` ya no se utilizan.
-Las definiciones de acceso están en `src/lib/fixed-accounts.ts` (servidor).
-El hash de contraseña se configura en el entorno privado y no se sube al repositorio.
-Los PDFs se guardan en `uploads/` y se sirven mediante rutas autenticadas.
+- **Admin:** carga, edita, elimina, visualiza y descarga partituras.
+- **Músico:** busca, visualiza y descarga; no modifica la biblioteca.
+- Solo existen esos dos accesos. El registro público está desactivado.
+- Búsqueda por título, compositor o número de himno; filtros por instrumento.
+- Datos de tonalidad, compás, tempo, páginas, dificultad y notas.
+- Carga de PDFs de hasta 10 MB y presupuesto de biblioteca de 800 MB, aplicado en servidor.
+- Paginación y carga del PDF únicamente al abrir una partitura.
 
 ```powershell
-npm run build
-npm start
+npm ci --prefix web
+npm run web:dev
+npm run web:build
 ```
 
-Esta aplicación necesita un servidor Node.js, almacenamiento persistente para SQLite
-y los PDFs. No es una exportación estática para GitHub Pages.
+Configuración pública de navegador: `web/.env.example` (URL y clave publicable).
+Las contraseñas, tokens de sesión, archivos PDF, backups, claves de servidor y
+bases de datos locales **no forman parte del repositorio**.
 
-## Publicación y archivos
+## Backend y verificación
 
-Consulta [la guía de alojamiento](docs/hosting.md). GitHub guarda el código;
-la base de datos y las partituras se conservan fuera del repositorio.
+`supabase/schema.sql` documenta el esquema, permisos RLS, bucket privado y cuota.
+`supabase/functions/library/` contiene la función que autentica cada operación y
+verifica el rol antes de modificar datos o archivos. La clave privilegiada se obtiene
+del entorno de Supabase, nunca del cliente.
+
+Consultar [alojamiento y operación](docs/hosting.md) y [web/README.md](web/README.md).
+Las pruebas remotas requieren `MUSIC_APP_TEST_PASSWORD` en el entorno y `npm run web:test`.
+
+## Versión local anterior
+
+El código Next.js/Prisma/SQLite original se conserva en `src/`, `prisma/` y los
+archivos de configuración de la raíz. Sus comandos `npm run dev`, `npm run setup`
+y `npm run build` corresponden únicamente a esa versión local.
+No sirve de backend para la versión publicada.
+
+Los PDFs de Drive se cargan manualmente desde Admin. No hay sincronización automática,
+editor de partituras, editor de cifrados, programa de sábados ni historial de versiones
+implementados en esta publicación.
